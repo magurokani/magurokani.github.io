@@ -173,7 +173,6 @@
         <p class="cform-note">送信するとお使いのメールアプリが開きます。<br>Sending opens your email app with the message filled in.</p>
       </form>
       <ul class="list">
-        <li><span class="y">Email</span><a class="u" href="mailto:${mail()}">${esc(mail())}</a></li>
         ${S.contact.map(([k, href, label]) => `<li><span class="y">${k}</span><a class="u" href="${href}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join("")}
       </ul>
     </section>`;
