@@ -155,6 +155,12 @@
       </ul>
       <h3>Keywords</h3>
       <div class="tags">${["Algorithmic Botany","3D Generative Systems","Site-specific XR / SR","Interaction Design","Digital Ecology","Moss Growth Algorithms","Immersive Experience","Floral Formula","More-than-human Perspectives","Practice-based Research"].map((t) => `<span>${t}</span>`).join("")}</div>
+      <h3>Research Notes — 調査レポート</h3>
+      <div class="notes">${(S.notes || []).map((n) => `
+        <a class="note" href="${n.url}" target="_blank" rel="noopener">
+          <img src="${img(n.cover)}" alt="" loading="lazy">
+          <div><small>${esc(n.date)}</small><b>${esc(n.title)}</b><span class="note-sub">${esc(n.sub)}</span><p>${esc(n.excerpt)}</p></div>
+        </a>`).join("")}</div>
       <h3>Related Work</h3>
       <p><a class="u" href="#/work/floral-formula-synthesizer">→ Floral Formula Synthesizer</a><br><a class="u" href="#/work/moss-device">→ 人をコケにする装置</a></p>
     </section>`;

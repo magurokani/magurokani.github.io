@@ -20,6 +20,19 @@ window.SITE = {
     ],
   },
 
+  // Research ページの「調査レポート」。作品ブロックとしてはトップに出さない
+  notes: [
+    {
+      title: "Hallucinatory Ecology 研究報告",
+      sub: "見手青（Lanmaoa asiatica）をめぐる知覚の生態学 — これまでの成果と今後の研究計画",
+      date: "2026.12",
+      url: "report/hallucinatory-ecology/",
+      cover: "fungi-sketch",
+      excerpt: "雲南でのフィールドワークと幻覚体験の証言をもとに、研究の問い、研究サイクル、視覚原型と実装、評価方法、2026–2029 年のロードマップをまとめた調査レポート。",
+      work: "hallucinatory-ecology",
+    },
+  ],
+
   works: [
     // ───────── Current Work ─────────
     {
@@ -100,6 +113,7 @@ window.SITE = {
         "展示では、フィールドワークによって得られた知見をもとに、見手青の摂取後に報告される視覚的な幻覚体験を映像表現として再構成しています。映像は実際の幻覚を記録したものではなく、文献、インタビュー、体験談をもとに構成した視覚表現です。今後は、鑑賞者が XR 空間を通して幻覚生成体験を追体験しながら、菌類と知覚の関係、そして「見ること」と「現実」の境界について考察する作品へと展開します。",
       ],
       credits: "フィールドワークリサーチ、映像展示、インタビュー資料",
+      links: [{ label: "調査レポート：Hallucinatory Ecology 研究報告（今後の研究計画）", url: "report/hallucinatory-ecology/" }],
       videos: [{ src: "https://youtu.be/lEUWq6AQr-s" }],
       figures: [
         { src: "fungi-poster", cap: "見手青と「小人国幻視」— Fungi Hallucination Miniature World" },

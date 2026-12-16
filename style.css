@@ -128,6 +128,15 @@ h3 { font: 500 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .1
 .rq b { font-family: var(--sans); }
 .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 26px 0; }
 .figs img { width: 100%; background: #f6f6f4; }
+.notes { display: grid; gap: 14px; margin: 6px 0 10px; }
+.note { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.note img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 30%; }
+.note small { display: block; color: var(--mute); font: 12px var(--sans); margin-bottom: 4px; }
+.note b { display: block; font-size: 16px; }
+.note .note-sub { display: block; font-size: 13px; color: var(--mute); margin: 2px 0 8px; }
+.note p { margin: 0; font-size: 13px; }
+.note:hover b { color: var(--accent); }
+@media (max-width: 640px) { .note { grid-template-columns: 1fr; } }
 
 .site-footer { display: flex; justify-content: space-between; padding: 70px 0 40px; font: 12px var(--sans); color: var(--mute); align-items: baseline; }
 .site-footer .sns { display: flex; gap: 32px; }

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallucinatory Ecology 研究報告</title>
+<meta name="claude:search" content="野生菌「見手青（Lanmaoa asiatica）」をめぐる幻覚体験を対象としたアート研究の進捗報告と今後の研究計画をまとめた日本語の一枚ページ。研究の問い、研究サイクル図、幻覚の視覚原型と実装方法の対応表、評価方法、2026–2029年のロードマップ、倫理、参考文献を掲載。白地に赤橙と青を差し色にした研究計画書・指導教員向け報告ページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121110);
+--ink:light-dark(#191614,#efe9e4);
+--mute:light-dark(#6b625c,#a59c95);
+--line:light-dark(#e6e0db,#2e2a27);
+--soft:light-dark(#f6f2ee,#1c1a18);
+--red:light-dark(#c63d17,#ff7a4d);
+--blue:light-dark(#1f56b0,#7ea7ff);
+--yel:light-dark(#e3a50f,#f0bf45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;font-feature-settings:"palt"}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:.5em}
+h3{font-size:18px;margin-bottom:.3em}
+p{margin:0 0 1em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:46em;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);line-height:1.7}
+.mute{color:var(--mute)}
+.en{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--mute);font-size:15px;font-weight:500}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:none}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .meta{font-size:14px;color:var(--mute);margin-bottom:18px}
+.hero .sub{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(17px,1.6vw,20px);font-weight:500;margin:14px 0 22px;line-height:1.6}
+.hero figure{margin:0}
+.hero figure img{border-radius:4px}
+.concl{border-left:4px solid var(--red);padding:2px 0 2px 18px;margin:0 0 22px}
+.concl b{color:var(--red)}
+.ask{background:var(--soft);border-radius:8px;padding:16px 20px}
+.ask h3{font-size:15px;color:var(--blue);margin-bottom:6px}
+.ask ol{margin:0;padding-left:1.3em}
+.ask li{margin:.2em 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+/* sections */
+section{border-top:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:28px}
+.sec-h .k{font-size:14px;color:var(--red);font-weight:700;margin-bottom:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media(max-width:860px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:8px;padding:20px 22px}
+ul.tight{margin:0;padding-left:1.2em}ul.tight li{margin:.25em 0}
+/* stats */
+.stats{display:grid;gap:10px;margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;align-items:center;gap:12px;font-size:14px}
+.bar i{display:block;height:14px;border-radius:2px;background:var(--red)}
+.bar b{font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;text-align:right}
+.big{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--red)}
+/* question */
+.q{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.5;max-width:30em;margin:0 0 8px}
+.rq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:28px}
+.rq div{background:var(--bg);padding:20px 22px}
+.rq span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--blue);font-size:15px}
+@media(max-width:760px){.rq{grid-template-columns:minmax(0,1fr)}}
+/* figure */
+figure.dia{margin:8px 0 0}
+figure.dia svg{width:100%;height:auto;color:var(--ink)}
+figure.dia figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.wide{overflow-x:auto}
+.wide svg{min-width:680px}
+/* table */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:700;white-space:nowrap}
+td .s{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;margin:2px 4px 2px 0;border:1px solid var(--line)}
+.tag.o{border-color:var(--red);color:var(--red)}
+.tag.a{border-color:var(--blue);color:var(--blue)}
+.tag.d{border-color:var(--yel);color:light-dark(#8a6200,var(--yel))}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.steps div{padding:18px 18px 18px 0;border-top:3px solid var(--ink);margin-right:14px}
+.steps div:last-child{border-top-color:var(--blue)}
+.steps b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;margin-bottom:4px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* timeline */
+.tl{margin-top:10px}
+.tl .ax{display:grid;grid-template-columns:11em minmax(0,1fr);font-size:13px;color:var(--mute)}
+.tl .ax div{position:relative;height:1.6em}.tl .ax div span{position:absolute;transform:translateX(-50%)}
+.tl .row{display:grid;grid-template-columns:11em minmax(0,1fr);align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:0}
+.tl .row h3{font-size:15px;margin:0}
+.tl .row small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.tl .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/28*12));background-position-x:calc(100%/28)}
+.tl .track i{position:absolute;top:6px;height:18px;border-radius:3px;background:var(--ink)}
+.tl .track i.f{background:var(--red)}
+.tl .track i.e{background:var(--blue)}
+.tl .detail{grid-column:2;font-size:14px;color:var(--mute);line-height:1.65;padding-top:4px}
+@media(max-width:620px){.tl .ax,.tl .row{grid-template-columns:minmax(0,1fr)}.tl .ax>span{display:none}.tl .detail{grid-column:1}}
+/* checklist */
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:t}
+.todo li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:14px 16px;background:var(--soft);border-radius:8px}
+.todo li::before{counter-increment:t;content:counter(t);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:22px;color:var(--blue);line-height:1.2}
+.todo b{display:block}
+/* options */
+.opt{border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.opt h3 em{font-style:normal;color:var(--blue)}
+.ref{font-size:14px;line-height:1.7;padding-left:1.2em;margin:0}
+.ref li{margin:.35em 0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.strip figure{margin:0}.strip img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.strip{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13.5px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <div class="meta"><a href="../../#/research" style="color:inherit">← OUGA / Research</a>　研究報告 ・ 2026年12月 ・ 王雅（OUGA）／IAMAS 研究生</div>
+   <h1>Hallucinatory Ecology</h1>
+   <div class="sub">見手青（<i>Lanmaoa asiatica</i>）をめぐる知覚の生態学<br><span class="en">Computational reconstruction of altered perception and synthetic ecologies</span></div>
+   <p class="concl"><b>結論：</b>本研究を「キノコの幻覚の映像化」ではなく、<b>主観的な知覚経験を証言から計算可能な規則へ翻訳し、現実空間に重ねて再構築する研究</b>として展開する。成果の核は、作品そのものよりも「幻覚現象学データベース」と「証言 → 規則 → 体験」の翻訳方法にある。</p>
+   <div class="ask">
+    <h3>今回ご相談したいこと</h3>
+    <ol>
+     <li>主研究（植物・苔のデジタル生態系）との位置づけ：独立シリーズか、第二軸として統合か</li>
+     <li>2027年6–9月（菌の季節）の雲南・第2回フィールドワークと、インタビューの倫理審査</li>
+     <li>最初の発表先（アート論文か、HCI／VR系か）</li>
+    </ol>
+   </div>
+  </div>
+  <figure>
+   <img src="img/sketch.jpg" alt="幻覚性キノコのスケッチと、小人幻視・幾何的幻視・色彩の増強・テクスチャの運動・大きさの錯覚・夢のような幻視の6つの視覚原型を描いた手描き図" width="1600" height="1184">
+  </figure>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#done">これまでの成果</a><a href="#science">科学的背景</a><a href="#question">研究の問い</a><a href="#cycle">研究サイクル</a><a href="#archetypes">視覚原型と実装</a><a href="#data">データ設計</a><a href="#work">次の作品</a><a href="#eval">評価</a><a href="#roadmap">ロードマップ</a><a href="#next">90日の計画</a><a href="#position">位置づけ</a><a href="#ethics">倫理</a><a href="#refs">文献</a>
+</div></nav>
+
+<section class="band" id="done"><div class="in">
+ <div class="sec-h"><div class="k">これまでの成果</div><h2>フィールドワーク、証言の収集、視覚原型の整理まで完了</h2></div>
+ <div class="g2">
+  <div>
+   <ul class="tight">
+    <li><b>フィールドワーク（雲南省昆明市）</b>：馬鳴郷野生菌市場と採集地を訪問し、食文化と流通を調査。</li>
+    <li><b>専門家インタビュー</b>：中国科学院昆明植物研究所・真菌多様性と分子進化研究グループ。関連文献も収集。</li>
+    <li><b>幻覚体験の記述</b>：体験者の語り 9 事例を収集。</li>
+    <li><b>視覚原型（Visual Archetypes）</b>：証言と文献から幻覚の視覚を 6 種類に整理（上のスケッチ）。</li>
+    <li><b>展示</b>：IAMAS オープンハウス 2026（Augmented State Project）、the Augmentation @ SHIBAURA HOUSE で映像作品を発表。映像は実際の幻覚の記録ではなく、文献・インタビュー・体験談から構成した視覚表現。</li>
+   </ul>
+   <h3 style="margin-top:24px">ポスターに掲載した臨床報告</h3>
+   <div class="stats">
+    <div class="bar"><span>混合型</span><i style="width:64.2%"></i><b>64.2%</b></div>
+    <div class="bar"><span>神経精神症状のみ</span><i style="width:24.7%"></i><b>24.7%</b></div>
+    <div class="bar"><span>消化器症状のみ</span><i style="width:11.1%"></i><b>11.1%</b></div>
+   </div>
+   <p class="note">雲南の中毒症例 81 例（2024年）の症状型の内訳。398 例の比較データ（2023年）もあり。報告書では出典論文を明記する予定。</p>
+  </div>
+  <figure style="margin:0">
+   <img src="img/poster.jpg" alt="ポスター「見手青と小人国幻視」。見手青の標本図、研究史年表、三つの仮説、体験談のイラスト" width="1062" height="1500" style="border-radius:4px;max-height:760px;width:auto;margin-inline:auto">
+  </figure>
+ </div>
+ <div class="strip">
+  <figure><img src="img/field.jpg" alt="苔の上に並べた雲南の野生キノコ" loading="lazy"><figcaption>採集地で記録した野生菌</figcaption></figure>
+  <figure><img src="img/city.jpg" alt="昆明市内の野生菌火鍋店の広告" loading="lazy"><figcaption>都市に広がる「野生菌」の文化</figcaption></figure>
+  <figure><img src="img/sketch.jpg" alt="視覚原型のスケッチ（部分）" loading="lazy" style="object-position:100% 20%"><figcaption>視覚原型の整理（手描き）</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="science"><div class="in">
+ <div class="sec-h"><div class="k">科学的背景</div><h2>原因物質は未特定のまま、同じ幻視が文化を越えて繰り返し報告されている</h2></div>
+ <div class="g3">
+  <div class="card">
+   <div class="big">0</div>
+   <h3 style="margin-top:10px">既知の幻覚成分の合成遺伝子</h3>
+   <p>ユタ大学の Domnauer・Dentinger らは <i>Lanmaoa</i> 属 53 標本を解析したが、<i>L. asiatica</i> のゲノムからは psilocybin など既知の向精神物質の合成遺伝子は見つからなかった。有効成分は未特定で、動物実験と成分同定が進行中。</p>
+  </div>
+  <div class="card">
+   <div class="big">2 地域</div>
+   <h3 style="margin-top:10px">雲南とフィリピンで同一種</h3>
+   <p>DNA 解析で、雲南とフィリピンの山岳地帯で「小人が見える」と報告されるキノコが同一種と確認された。幻視が単なる文化的暗示ではないことを示唆する。</p>
+  </div>
+  <div class="card">
+   <div class="big">1909</div>
+   <h3 style="margin-top:10px">小人幻視（Lilliputian hallucination）</h3>
+   <p>Leroy が命名。アルコール離脱、認知症、シャルル・ボネ症候群などでも起こり、本人が幻覚だと自覚していることが多い。幾何的幻視は Klüver の形態定数と、視覚野 V1 のチューリング不安定性モデル（Bressloff・Cowan ら）で説明されている。</p>
+  </div>
+ </div>
+ <p class="lead" style="margin-top:24px">つまり本研究は、<b>科学がまだ説明できていない空白</b>に立っている。ポスターで示した三つの仮説（未知の化合物／個人差と心理的暗示／環境と認知の相互作用）は、どれか一つを選ぶものではなく、作品が同時に扱う三つの層として位置づける。</p>
+ <p class="note">論文の刊行年は報道により 2025年・2026年と記載が分かれるため、引用前に Mycologia 誌で確認する。</p>
+</div></section>
+
+<section class="band" id="question"><div class="in">
+ <div class="sec-h"><div class="k">研究の問い</div><h2>幻覚は菌の性質でも脳の性質でもなく、菌・身体・知覚・文化・市場がつくる生態的な関係である</h2></div>
+ <p class="q">物理世界の構造ではなく、人間の知覚経験の構造から、人工の生態系を構築できるか。</p>
+ <p class="en">Can we construct an artificial ecology from the structures of human perception, rather than from the structures of the physical world?</p>
+ <div class="rq">
+  <div><span>RQ1 データ化</span><h3>主観的な幻覚経験は、どのような構造で語られるか</h3><p class="mute">尺度・形態・色・空間・運動・時間・主体性・情動という次元で証言を記述できるか。</p></div>
+  <div><span>RQ2 モデル化</span><h3>繰り返し現れるパターンは計算モデルで表せるか</h3><p class="mute">例：小人は扉・ブラインド・通風口の隙間・手の甲・机の縁から現れる。現実空間の「縁と開口部」に依存する出現規則として記述できる。</p></div>
+  <div><span>RQ3 翻訳</span><h3>生成 AI とアルゴリズムによる翻訳で、何が失われ何が加わるか</h3><p class="mute">体験 → 言語 → AI の解釈 → 映像 → 空間。各段階で生じるずれを「幻覚翻訳誤差」として記録し、それ自体を研究材料とする。</p></div>
+  <div><span>RQ4 体験</span><h3>現実空間に重ねた幻覚生態系は、「見ること」と「現実」の感覚をどう揺らすか</h3><p class="mute">現実から離れる VR ではなく、現実そのものが不安定になる MR 体験を目指す。</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="cycle"><div class="in">
+ <div class="sec-h"><div class="k">研究サイクル</div><h2>作品で終わらず、現地の証言者に見せて検証するところまでを一周とする</h2></div>
+ <figure class="dia"><div class="wide">
+  <svg viewBox="0 0 1000 250" role="img" aria-label="証言からデータ、モデル、生成、体験へ進み、体験を証言者に見せて検証し証言に戻る研究サイクル図">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+   <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+   <g font-family="Zen Kaku Gothic New, sans-serif" text-anchor="middle">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+     <rect x="10" y="40" width="160" height="92" rx="8"/><rect x="215" y="40" width="160" height="92" rx="8"/><rect x="420" y="40" width="160" height="92" rx="8"/><rect x="625" y="40" width="160" height="92" rx="8"/>
+    </g>
+    <rect x="830" y="40" width="160" height="92" rx="8" fill="var(--red)"/>
+    <g font-size="19" font-weight="700" fill="currentColor"><text x="90" y="80">経験</text><text x="295" y="80">データ</text><text x="500" y="80">モデル</text><text x="705" y="80">生成</text></g>
+    <text x="910" y="80" font-size="19" font-weight="700" fill="#fff">新しい体験</text>
+    <g font-size="13" fill="currentColor" opacity=".7"><text x="90" y="108">証言・スケッチ・録音</text><text x="295" y="108">コーディング・DB</text><text x="500" y="108">パラメータ・規則</text><text x="705" y="108">手続き的生成・AI</text></g>
+    <text x="910" y="108" font-size="13" fill="#fff">MR 空間</text>
+    <g stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"><line x1="172" y1="86" x2="211" y2="86"/><line x1="377" y1="86" x2="416" y2="86"/><line x1="582" y1="86" x2="621" y2="86"/><line x1="787" y1="86" x2="826" y2="86"/></g>
+    <path d="M910 136 C910 230, 90 230, 90 138" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ab)"/>
+    <text x="500" y="222" font-size="15" font-weight="700" fill="var(--blue)">証言者に見せて「似ているか」を確かめる（雲南・参加型検証）</text>
+   </g>
+  </svg></div>
+  <figcaption>すべての作品と論文はこの循環の上に置く。青い破線の検証ステップが、映像作品を研究へと変える部分。</figcaption>
+ </figure>
+</div></section>
+
+<section class="band" id="archetypes"><div class="in">
+ <div class="sec-h"><div class="k">視覚原型と実装</div><h2>6つの視覚原型を、それぞれ実装可能なモジュールに対応させる</h2></div>
+ <div class="tbl"><table>
+  <thead><tr><th>視覚原型</th><th>主な分析次元</th><th>実装方法</th><th>暫定カテゴリ</th></tr></thead>
+  <tbody>
+   <tr><td>① 小人幻視<span class="s">Lilliputian</span></td><td>尺度・主体性・群れ</td><td>シーンメッシュから扉枠・机の縁・隙間を検出し、そこから群集エージェント（boids）を出現させる。行動パラメータは証言から取る。</td><td>Miniaturization<br>Collective Migration</td></tr>
+   <tr><td>② 幾何的幻視</td><td>形態・空間</td><td>対数極座標上の反応拡散（ニューラルフィールド）シェーダ。Klüver の形態定数（トンネル・渦・格子・蜘蛛の巣）を再現。</td><td>Spatial Emergence</td></tr>
+   <tr><td>③ 色彩の増強</td><td>色</td><td>パススルー映像の色相・彩度を時間変調。</td><td>—</td></tr>
+   <tr><td>④ テクスチャの運動<span class="s">表面のうねり</span></td><td>形態・運動</td><td>オプティカルフローで現実の表面を「呼吸」させる変位。</td><td>Body as Landscape</td></tr>
+   <tr><td>⑤ 大きさの錯覚<span class="s">スケールの変化</span></td><td>尺度</td><td>視点の高さと瞳孔間距離を操作（小視症・大視症）。</td><td>Miniaturization</td></tr>
+   <tr><td>⑥ 夢のような幻視<span class="s">現実と夢の混ざり</span></td><td>時間・空間</td><td>仮想と現実の合成比率を時間とともにゆっくり変化させる。</td><td>Spatial Emergence</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note" style="margin-top:12px">6つの原型と4つのカテゴリは、アート研究における暫定的な分析カテゴリであり、医学・心理学で確立された分類ではない。今後の事例の追加によって説明力を検証する。</p>
+ <div class="g2" style="margin-top:28px">
+  <div class="card"><h3>② 幾何的幻視は、これまでの制作と直接つながる</h3><p style="margin:0">V1 上のパターン形成は反応拡散と同じ種類の機構で、網膜から皮質への写像は対数極座標で表せる。《Reaction Diffusion Typography》で作った反応拡散のシステムを対数極座標に載せれば、科学的な根拠をもつ幾何幻視の生成器になる。</p></div>
+  <div class="card"><h3>なぜ VR ではなく MR か</h3><p style="margin:0">小人幻視の本質は「現実の空間に何かが加わる」こと。小人は実在の机や扉の上に現れる。パススルー型 MR（Quest 3 など）とシーン理解を使うのが概念的にも最も正確で、Augmented State Project とも一致する。先行例 Hallucination Machine（DeepDream × VR）とは、証言に基づくことと現実空間に固定することで差別化する。</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+ <div class="sec-h"><div class="k">データ設計</div><h2>幻覚現象学データベース：原証言・AI の推定・作家の設計を必ず分けて記録する</h2></div>
+ <div class="g2">
+  <div>
+   <p>9事例を同じ構造で整理し直し、今後の事例もこの形式で蓄積する。生成 AI が推定した値が、受訪者が実際に語ったデータのように見えてはならない。各フィールドに出典区分を付ける。</p>
+   <p><span class="tag o">原証言</span>体験者の言葉そのもの<br><span class="tag a">AI 推定</span>LLM による補助的なコーディング（人が確認する）<br><span class="tag d">作家設計</span>作品のために作家が決めた値</p>
+  </div>
+  <div class="tbl"><table>
+   <thead><tr><th>項目</th><th>内容</th><th>出典区分</th></tr></thead>
+   <tbody>
+    <tr><td>原文</td><td>語りの全文（匿名化）</td><td><span class="tag o">原証言</span></td></tr>
+    <tr><td>発症時間</td><td>摂取からの経過時間</td><td><span class="tag o">原証言</span></td></tr>
+    <tr><td>出現場所</td><td>扉・縁・隙間・身体など</td><td><span class="tag o">原証言</span><span class="tag a">AI 推定</span></td></tr>
+    <tr><td>数・大きさ・色</td><td>小人の数、身長、服装</td><td><span class="tag o">原証言</span><span class="tag a">AI 推定</span></td></tr>
+    <tr><td>動き・自律性</td><td>行進・跳躍・消失の仕方</td><td><span class="tag a">AI 推定</span></td></tr>
+    <tr><td>病識・情動</td><td>幻覚と自覚していたか、感情</td><td><span class="tag o">原証言</span></td></tr>
+    <tr><td>生成パラメータ</td><td>密度・速度・不安定さなど</td><td><span class="tag d">作家設計</span></td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+ <div class="sec-h"><div class="k">次の作品</div><h2>Hallucinatory Ecology — Living Perception：現実の部屋が少しずつ幻覚の生態系になる MR 作品</h2></div>
+ <div class="steps">
+  <div><b>現実</b>普通の日常空間。何も起きないことで空間の基準をつくる。</div>
+  <div><b>異変</b>証言どおり時間差で始まる（摂取から約1時間後）。気づくか気づかないかの変化から始める。</div>
+  <div><b>生態系</b>小人・形態変化・空間の変化が互いに影響し合う。鑑賞者の視線・移動・存在も変数の一つになる。</div>
+  <div><b>開示</b>最後に、それぞれの小人の振る舞いがどの証言から来たかを示し、「見た」から「知る」へ戻す。</div>
+ </div>
+ <p class="lead" style="margin-top:24px">すべての現象を鑑賞者に反応させるのではなく、<b>見ていなくても小人は自分たちの活動を続ける</b>。この自律性があってはじめて、インタラクティブな視覚効果ではなく「生態系」になる。</p>
+</div></section>
+
+<section class="band" id="eval"><div class="in">
+ <div class="sec-h"><div class="k">評価</div><h2>「証言への忠実度」と「知覚への効果」を別の指標として測る</h2></div>
+ <div class="g3">
+  <div class="card"><h3>第1段階　忠実度</h3><p style="margin:0">体験者に、本人の語りから生成した再構成を見せる。合っている点、ずれた点、AI が付け加えたもの、視覚では表せないものを聞き取る。</p></div>
+  <div class="card"><h3>第2段階　生成方法の比較</h3><p style="margin:0">A：手作業の3Dシーン／B：AI 映像のみ／C：AI と手続き的生成の組み合わせ。制御性、証言との対応、空間表現を比べる。</p></div>
+  <div class="card"><h3>第3段階　知覚への効果</h3><p style="margin:0">一般の鑑賞者を対象に、臨場感・異常感・身体の関与・現実と仮想の境界の感じ方を、質的インタビューと質問紙で調べる。</p></div>
+ </div>
+ <p class="lead" style="margin-top:24px">視覚的に強い作品が証言から遠いことも、簡素な再構成が証言に忠実なこともある。<b>この二つの指標のずれそのものが研究成果になる。</b></p>
+</div></section>
+
+<section class="band" id="roadmap"><div class="in">
+ <div class="sec-h"><div class="k">ロードマップ</div><h2>2026年12月から2029年3月まで、半年ごとに発表・検証できる成果を出す</h2></div>
+ <div class="tl">
+  <div class="ax"><span></span><div><span style="left:3.57%">2027</span><span style="left:46.43%">2028</span><span style="left:89.29%">2029</span></div></div>
+  <div id="tl"></div>
+ </div>
+ <p class="note" style="margin-top:12px">赤はフィールドワーク、青は検証・発表。目盛りは1年ごと。</p>
+</div></section>
+
+<section class="band" id="next"><div class="in">
+ <div class="sec-h"><div class="k">90日の計画</div><h2>まず手を動かす5つのこと</h2></div>
+ <ol class="todo">
+  <li><div><b>9事例を整理し直す</b>原文・時間・人物・場面・知覚の特徴を残す。AI 生成後の映像だけを残さない。</div></li>
+  <li><div><b>データ構造を決める</b>尺度・形態・空間・運動・時間・情動などの項目と、出典区分を定義する。CSV で第0版をつくる。</div></li>
+  <li><div><b>幾何幻視の最小デモ</b>対数極座標上で反応拡散を動かす（Three.js または TouchDesigner）。</div></li>
+  <li><div><b>小人出現の MR デモ</b>シーンメッシュの縁や開口部から小人を出現させる技術検証。</div></li>
+  <li><div><b>研究計画書をまとめる</b>問い・理論・方法・技術・成果・倫理と、第2回フィールドワークの資金申請に使える形にする。</div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="position"><div class="in">
+ <div class="sec-h"><div class="k">位置づけ（要相談）</div><h2>主研究との関係は二つの案がある</h2></div>
+ <div class="g2">
+  <div class="opt"><h3>案A　<em>独立した研究シリーズ</em></h3><p>植物・苔の研究は環境の観察と成長アルゴリズムで、幻覚の研究は主観的経験とインタビューで検証する。対象と検証方法が異なるため、主研究とは分け、独立したアート研究のシリーズとして続ける。</p><p class="mute" style="margin:0">利点：それぞれの学術的な明快さを保てる。</p></div>
+  <div class="opt"><h3>案B　<em>第二軸として統合</em></h3><p>植物の研究は「構造の変換」（規則 → 形態・音）、菌の研究は「知覚の変換」（物質 → 身体 → 知覚）。非人間の規則をアルゴリズム化する方法と、Dark Ecology／環世界という思想的な枠組みを共有する。</p><p class="mute" style="margin:0">利点：博士研究を一つの体系として語れる。</p></div>
+ </div>
+ <p class="lead" style="margin-top:24px">どちらの場合も、上位概念として <b>Perceptual Ecology（知覚の生態学）</b>を置けば、二つの研究をつなぐことができる。</p>
+</div></section>
+
+<section class="band" id="ethics"><div class="in">
+ <div class="sec-h"><div class="k">理論・倫理・発表先</div><h2>理論は四つの柱で組み、倫理は作品の中にも組み込む</h2></div>
+ <div class="g3">
+  <div>
+   <h3>理論の枠組み</h3>
+   <ul class="tight">
+    <li><b>現象学</b>：Merleau-Ponty。幻覚は画像ではなく、主体が経験する知覚の出来事。</li>
+    <li><b>予測処理</b>：Anil Seth「制御された幻覚」。通常の知覚も脳の予測である。</li>
+    <li><b>環世界とマルチスピーシーズ</b>：Uexküll、Tsing『マツタケ』。小人国幻視はスケールの錯乱であり、Tsing のスケーラビリティ批判と響き合う。</li>
+    <li><b>ダーク・エコロジー</b>：Morton。植物の研究と共通する思想的な系譜。</li>
+   </ul>
+  </div>
+  <div>
+   <h3>倫理とリスク</h3>
+   <ul class="tight">
+    <li>インフォームド・コンセントを取り、匿名化する。</li>
+    <li>摂取を勧めない。雲南では毎年実際の入院例がある。展示に安全上の注意を残す。</li>
+    <li>医学的に正確な幻覚の再現だとは称さない。</li>
+    <li>MR 体験に、酔いや不快感からの退出手段を用意する。</li>
+    <li>雲南を「神秘的な東洋」として異国趣味化しない。現地の声と名前をクレジットする。</li>
+    <li>標本を国外に持ち出す場合は生物資源の規定に従い、協力機関を通す。</li>
+   </ul>
+  </div>
+  <div>
+   <h3>発表先の候補</h3>
+   <ul class="tight">
+    <li>SIGGRAPH Asia Art Papers／Art Gallery</li>
+    <li>ISEA、Leonardo、Ars Electronica</li>
+    <li>ACM DIS（Research through Design）</li>
+    <li>ACM CHI、IEEE VR（実験設計しだい）</li>
+    <li>ALIFE（生成生態系）</li>
+    <li>日本バーチャルリアリティ学会大会、芸術科学会、インタラクション</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="refs"><div class="in">
+ <div class="sec-h"><div class="k">参考文献</div><h2>主な文献と先行事例</h2></div>
+ <ol class="ref">
+  <li>Domnauer, C., Dentinger, B. 他.「<i>Lanmaoa asiatica</i> のゲノム解析と系統」<i>Mycologia</i>.（刊行年要確認）／Natural History Museum of Utah の解説記事</li>
+  <li>Bressloff, P. C., Cowan, J. D., Golubitsky, M., Thomas, P. J., &amp; Wiener, M. C. (2001). Geometric visual hallucinations, Euclidean symmetry and the functional architecture of striate cortex. <i>Phil. Trans. R. Soc. B</i>, 356, 299–330.</li>
+  <li>Bressloff, P. C. 他 (2002). What geometric visual hallucinations tell us about the visual cortex. <i>Neural Computation</i>, 14(3), 473–491.</li>
+  <li>Klüver, H. (1966). <i>Mescal and Mechanisms of Hallucinations</i>. University of Chicago Press.</li>
+  <li>Blom, J. D. (2021). Leroy's elusive little people: A systematic review on lilliputian hallucinations. <i>Neuroscience &amp; Biobehavioral Reviews</i>.</li>
+  <li>Suzuki, K., Roseboom, W., Schwartzman, D. J., &amp; Seth, A. K. (2017). A deep-dream virtual reality platform for studying altered perceptual phenomenology. <i>Scientific Reports</i>, 7.</li>
+  <li>Seth, A. (2021). <i>Being You: A New Science of Consciousness</i>. Faber &amp; Faber.</li>
+  <li>Tsing, A. L. (2015). <i>The Mushroom at the End of the World</i>. Princeton University Press.</li>
+  <li>Morton, T. (2016). <i>Dark Ecology: For a Logic of Future Coexistence</i>. Columbia University Press.</li>
+  <li>Arora, D. (2008). Xiao ren ren: The "little people" of Yunnan. <i>Economic Botany</i>, 62(3).</li>
+  <li>Arts-based methods for hallucination research (2021)／MOSAIC：LLM とトピックモデルによる主観的視覚体験報告の分析 (2026)／Dreamachine。※書誌情報は要確認</li>
+ </ol>
+</div></section>
+
+<footer class="band"><div class="in">Hallucinatory Ecology 研究報告 ・ 王雅（OUGA） ・ <a href="../../#/work/hallucinatory-ecology">作品ページ</a> ・ <a href="../../#/research">Research</a> ・ <a href="../../">ouga.work</a></div></footer>
+
+<script>
+{
+ const S=2026*12+11, N=28;
+ const pos=(y,m)=>(y*12+m-1-S)/N*100;
+ const rows=[
+  ["基盤整備","2026.12–2027.05",[[2026,12,2027,6,""]],"9事例の再整理、データ構造、文献レビュー、倫理審査、MR 技術検証、最小デモ"],
+  ["第2回フィールドワーク","2027.06–09（菌の季節）",[[2027,6,2027,10,"f"]],"雲南で構造化インタビュー、市場と採集地の再調査、プロトタイプの現地検証（忠実度）"],
+  ["システム開発","2027.07–12",[[2027,7,2028,1,""]],"Hallucinatory Ecology Engine v1、LLM 補助コーディング、生成方法の比較（第2段階）"],
+  ["空間再構築","2028.01–06",[[2028,1,2028,7,""]],"Unity × MR、エージェント生態系、小規模な観客研究（第3段階）"],
+  ["統合・発表","2028.07–2029.03",[[2028,7,2029,4,""]],"分類の再検討、翻訳誤差のまとめ、大型作品、論文と博士研究の成果"],
+  ["発表・検証","各半年",[[2027,5,2027,6,"e"],[2027,11,2027,12,"e"],[2028,5,2028,6,"e"],[2028,11,2028,12,"e"],[2029,2,2029,3,"e"]],"半年ごとに展示・論文・テストのいずれかを出す"]
+ ];
+ document.getElementById('tl').innerHTML=rows.map(([t,d,bs,x])=>`<div class="row"><h3>${t}<small>${d}</small></h3><div class="track">${bs.map(([a,b,c,e,k])=>`<i class="${k}" style="left:${pos(a,b)}%;width:${pos(c,e)-pos(a,b)}%"></i>`).join('')}</div><div class="detail">${x}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
