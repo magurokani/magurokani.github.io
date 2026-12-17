@@ -99,7 +99,18 @@
     document.onkeydown = (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); };
   }
 
-  const home = () => grid(S.works);
+  // 年代順（新しい順）。"2025–" のような継続中の作品は今年として扱う。同年は開始年の新しい順、その後は data.js の並び順
+  const years = (w) => {
+    const ys = (String(w.year).match(/\d{4}/g) || ["0"]).map(Number);
+    const end = /[–-]\s*$/.test(w.year) ? new Date().getFullYear() : Math.max(...ys);
+    return [end, Math.min(...ys)];
+  };
+  const byDate = (list) =>
+    list.map((w, i) => [w, i]).sort(([a, i], [b, j]) => {
+      const [ae, as] = years(a), [be, bs] = years(b);
+      return be - ae || bs - as || i - j;
+    }).map(([w]) => w);
+  const home = () => grid(byDate(S.works));
 
   const about = () => `
     <section class="page">
