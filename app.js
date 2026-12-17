@@ -223,7 +223,7 @@
     initSlider();
     initForm();
     const w = r === "work" && S.works.find((x) => x.slug === a);
-    document.title = w ? `${w.title} – OUGA` : "OUGA";
+    document.title = w ? `${w.title} – OUGA（王雅 / Wang Ya）` : "OUGA（王雅 / Wang Ya）｜Media Artist & Designer";
     document.querySelectorAll(".site-nav a").forEach((el) => {
       const key = el.getAttribute("href").slice(2);
       el.classList.toggle("on", key === r || (w && key === w.cat));
