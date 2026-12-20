@@ -364,7 +364,7 @@ window.SITE = {
     {
       slug: "yose-no-hako",
       cat: "previous",
-      title: "寄席の箱 – Yose of Box –",
+      title: "寄席の箱 – The Box of Yose –",
       year: "2019–2020",
       tags: ["Media Installation", "Arduino", "Babylon.js"],
       cover: "yose-3",
@@ -374,7 +374,7 @@ window.SITE = {
         "仕組みとしてテレビの RF 信号を RCA に変換し、HDMI コンバータを使って古いテレビと PC の間で信号をやり取りします。チャンネルの LED、ボタンの制御は Arduino によって実現しています。ボタンはビデオコンテンツの切り替えを制御し、その信号は Node.js を通じて制御されています。3D 映像は Babylon.js でレンダリングしています。",
         "漫才と、中国の伝統的な話芸「相声」を比較しながら、掛け合い漫才からしゃべくり漫才、コント漫才へと変化してきた漫才の歴史をインフォグラフィックとしても整理しました。",
       ],
-      videos: [{ src: "yose.mp4", poster: "vid-yose", caption: "寄席の箱 – The box of Yose –" }],
+      videos: [{ src: "yose.mp4", poster: "vid-yose", caption: "寄席の箱 – The Box of Yose –" }],
       media: ["yose-3", "yose-2", "yose", "yose-4", "yose-5", "yose-6"],
     },
     {
