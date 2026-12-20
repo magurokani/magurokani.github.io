@@ -160,7 +160,7 @@ window.SITE = {
         { src: "ik-exhibition", cap: "展示風景 — Digital ikebana" },
         { src: "ik-framework", cap: "Digital Ikebana Framework Diagram — 作品全体の処理の流れとコンポーネントの関係図" },
       ],
-      media: ["ikebana-hd", "ik-4", "ikebana-2", "ikebana-3", "ik-5", "ik-6"],
+      media: ["ikebana-hd", "ik-robotarm", "ik-3dprint", "ik-screen", "ik-4", "ikebana-2", "ikebana-3", "ik-5", "ik-6"],
     },
     {
       slug: "aigc-techno-plants",
