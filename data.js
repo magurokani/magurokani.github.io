@@ -284,7 +284,7 @@ window.SITE = {
       credits: "Kihiro Tokuno、OUGA、Sion、Li Wanqian、Xu Zewen<br>OUGA 担当：映像制作、展示案デザイン、学会発表",
       videos: [{ src: "emokai.mp4", poster: "emokai-cover", ratio: "3096 / 1716", caption: "百情夜行 emokai project" }],
       figures: [{ src: "emokai-poster", cap: "Emokai is: — プロジェクト概要ポスター" }],
-      media: ["emokai-2", "emokai-3"],
+      media: ["emokai-ex2", "emokai-ex1", "emokai-ex3", "emokai-ex4", "emokai-ex5", "emokai-2", "emokai-3"],
     },
     {
       slug: "fluxkin",
