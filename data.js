@@ -298,12 +298,17 @@ window.SITE = {
       pos: "50% 55%",
       excerpt: "環境や感情に反応してカメレオンのように変化する「未来の皮膚」としてのジェンダーレス AR ファッション。",
       body: [
+        "仮想世界において、皮膚は流動的なものです。カメレオンのように周囲の環境に反応し、あるいは内なる感情を映し出します。人類はいつか、そのような「未来の皮膚」を身にまとい、模様、ジェンダー、個性の可能性を解き放つでしょう。",
+        "私たちは、ジェンダーレスファッションブランド「fluXkin」を構想しました。この仮想の領域では自己と環境の境界が曖昧になり、絶えず進化し続けるアイデンティティの表現が可能になります。",
+        "プログラミングによって生成されるモーションパターンは、無限のバリエーションと動きを生み出します。それらは流動的で、多様なアイデンティティに適応します。動物の皮膚のように、この仮想の皮膚は、自己を表し、あるいは自らの身体性や精神を他者へ伝えるという新たな役割を担うかもしれません。",
+        "将来的に「fluXkin」は、情報を蓄積・伝達し、温度や音、心的イメージに応じて変化するデジタルの皮膚になりうると考えています。VR 空間では衣服が皮膚となり、その視覚的な属性は流動的であり続けます。",
         "In the virtual world, skin is fluid. Like a chameleon, it reacts to its surroundings or reflects inner emotions. Humans will one day wear such future skin, unlocking possibilities of patterns, gender, and individuality.",
         "We have envisioned a genderless fashion brand, “fluXkin,” where the boundaries between self and environment blur in this virtual realm, enabling an ever-evolving expression of identity.",
         "The motion patterns generated through programming produce infinite variations and movements. They are fluid, adaptable to diverse identities. Like the skin of animals, this virtual skin could take on a new role, representing the self or conveying one’s physicality and spirit to others.",
         "In future stages, “fluXkin” could become a digital skin capable of storing and transmitting information, changing with temperature, sound, or mental imagery. In the VR space, clothing becomes skin, and its visual attributes remain fluid.",
       ],
       credits: "Li Wanqian / OUGA<br>OUGA 担当：デジタルファッションの AR 試着実装、学会発表",
+      figures: [{ src: "fluxkin-poster", cap: "“FluXkin” Generative Genderless & XR Virtual Fashion — Poster" }],
       media: ["fluxkin", "fluxkin-2", "fluxkin-3"],
     },
     {
