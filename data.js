@@ -433,7 +433,7 @@ window.SITE = {
   // ── Exhibitions / Awards / Talks（年ごと） ──
   events: [
     { year: "2026", items: [
-      ["展示", "the Augmentation——テクノロジーとアートの短絡（ショートサーキット）@ SHIBAURA HOUSE（Hallucinatory Ecology -Lanmaoa asiatica-）"],
+      ["展示", "the Augmentation——テクノロジーとアートの短絡 @ SHIBAURA HOUSE（Hallucinatory Ecology -Lanmaoa asiatica-）"],
       ["展示", "IAMAS オープンハウス 2026 Augmented State Project（Hallucinatory Ecology -Lanmaoa asiatica-）"],
       ["ライブ", "NxPC lab.Live vol.79（第三怪察隊）"],
       ["学会発表", "HCI International 2026 in Canada Poster 発表採択（百情夜行 emokai project）"],
