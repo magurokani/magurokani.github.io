@@ -426,7 +426,7 @@ window.SITE = {
         "また、小説や物語の人物関係や世界観をビジュアル化して、より直接的に読者へ情報を伝えます。読書の途中でも整理しやすく、本は環境によってその姿自体を変えていきます。",
       ],
       videos: [{ src: "bookat.mp4", poster: "vid-bookat" }],
-      media: ["bookat-cover", "bookat-ex1", "bookat-ex2", "bookat-3", "bookat-4"],
+      media: ["bookat-cover", "bookat-page", "bookat-3", "bookat-4"],
     },
   ],
 
