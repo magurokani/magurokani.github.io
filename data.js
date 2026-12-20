@@ -156,6 +156,10 @@ window.SITE = {
         "M2 後期審査では Unity HDRP によるレンダリング品質の向上、3D プリントによる抽象化された植物オブジェクト、鑑賞者がボタン操作でモデリング過程に参加できるインタラクティブプログラムを実装しました。",
         "“Digital Ikebana” is an installation that enables a digital ikebana experience by combining real flowers with procedural 3D model content. Through the collaborative operation of humans and a robotic arm, it provides an interactive experience of visual transformation and movement in real time.",
       ],
+      figures: [
+        { src: "ik-exhibition", cap: "展示風景 — Digital ikebana" },
+        { src: "ik-framework", cap: "Digital Ikebana Framework Diagram — 作品全体の処理の流れとコンポーネントの関係図" },
+      ],
       media: ["ikebana-hd", "ik-4", "ikebana-2", "ikebana-3", "ik-5", "ik-6"],
     },
     {
