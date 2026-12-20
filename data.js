@@ -425,7 +425,8 @@ window.SITE = {
         "それぞれの環境に最も適した本を選び、一番必要な人に推薦することを表現しています。",
         "また、小説や物語の人物関係や世界観をビジュアル化して、より直接的に読者へ情報を伝えます。読書の途中でも整理しやすく、本は環境によってその姿自体を変えていきます。",
       ],
-      media: ["bookat-cover", "bookat-3", "bookat-4"],
+      videos: [{ src: "bookat.mp4", poster: "vid-bookat" }],
+      media: ["bookat-cover", "bookat-page", "bookat-3", "bookat-4"],
     },
   ],
 
