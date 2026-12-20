@@ -148,7 +148,7 @@ window.SITE = {
       year: "2023",
       venue: "HOMEWORKS 2023 @ Blend Studio 大阪 / 多摩美術大学大学院 M2 審査",
       tags: ["Installation", "Robotic Arm", "Unity / Houdini Engine"],
-      cover: "ikebana",
+      cover: "ikebana-hd", pos: "50% 38%",
       excerpt: "実際の花とプロシージャルな 3D コンテンツを組み合わせ、ロボットアームとの協働でいけばなを体験するインスタレーション。",
       body: [
         "この作品はプロシージャルの 3D モデルコンテンツが含まれている花材を実装して、現実の花材を合わせていくと、デジタル場もリアルタイムレンダリングでデジタルのいけばな体験ができるインスタレーション装置です。動的な生成アニメーションとマテリアルが楽しめます。",
@@ -156,7 +156,7 @@ window.SITE = {
         "M2 後期審査では Unity HDRP によるレンダリング品質の向上、3D プリントによる抽象化された植物オブジェクト、鑑賞者がボタン操作でモデリング過程に参加できるインタラクティブプログラムを実装しました。",
         "“Digital Ikebana” is an installation that enables a digital ikebana experience by combining real flowers with procedural 3D model content. Through the collaborative operation of humans and a robotic arm, it provides an interactive experience of visual transformation and movement in real time.",
       ],
-      media: ["ikebana", "ik-4", "ikebana-2", "ikebana-3", "ik-5", "ik-6"],
+      media: ["ikebana-hd", "ik-4", "ikebana-2", "ikebana-3", "ik-5", "ik-6"],
     },
     {
       slug: "aigc-techno-plants",
